@@ -16,14 +16,12 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 ## Slice issue format
 
-The body of a slice issue goes in this order. Leave out a section the issue has no content for.
+The title starts with the plan slice: `S1c · …` is part of slice S1. The body goes in this order. Leave out a section the issue has no content for.
 
-1. **Opening line**, with no heading: the plan slice it belongs to, and the expected hours.
-2. `## Why`: the problem it solves and the decisions it rests on.
-3. `## Design questions`: answered in a comment before any code, then replaced by **Decided**.
-4. `## To do`: the work items, then the constraints and what is not in this ticket.
-5. `## Done when`: the checklist. Each AC is quoted from the spec as `- [ ] **AC-n [X] Title.** …`. Keep that form: a script finds the quotes by it and compares them with the spec.
-6. Closed sections, each in its own `<details>`: Learning objectives, Reading with its time in the `<summary>`, Hints, Reflection questions. Each hint has its own `<details>` inside Hints, and a "Pitfall" note comes after the last hint.
+1. `## Why`: the problem it solves and the decisions it rests on.
+2. `## Design questions`: answered in a comment before any code, then replaced by **Decided**.
+3. `## To do`: the work items, then the constraints and what is not in this ticket.
+4. `## Done when`: the checklist. Each AC is quoted from the spec as `- [ ] **AC-n [X] Title.** …`. Keep that form: a script finds the quotes by it and compares them with the spec.
 
 ## Pull requests as a triage surface
 
