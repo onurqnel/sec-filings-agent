@@ -54,7 +54,7 @@ One flat package, `src/sec_filings_agent/`, plus `evals/` and `tests/`. The inte
 
 | Module | Interface | Hides | ACs |
 | --- | --- | --- | --- |
-| `financebench.py` | `questions()`, `filings()`, `pdf(filing_id) -> Path` | the pinned commit, downloads, sha256 checks against `corpus/financebench.lock`, the `data/` cache, zero-based evidence pages turned 1-based | 1, 6, 17 |
+| `financebench.py` | `get_questions()`, `get_filings()`, `get_pdf(filing_id) -> Path` | the pinned commit, downloads, sha256 checks against `corpus/financebench.lock`, the `data/` cache, zero-based evidence pages turned 1-based | 1, 6, 17 |
 | `ingest.py` | `ingest(conn, doc_names, chunkers, embed) -> IngestReport` | pdfplumber lines with positions, Item headings (table-of-contents pages skipped, 10-Q parts, 8-K items), table line runs, both chunkers, embeddings, re-ingesting one Filing | 1, 2, 3 |
 | `sources.py` | protocol `Sources` with `search(query, ticker=None, form_types=(), fiscal_year=None, k=5)`, `facts(ticker, concept, fiscal_year=None)` and `section(filing_id, name)`; `PostgresSources(conn, mode, chunker)`; `connect()` | SQL, full-text ranking over an OR query, exact cosine search, reciprocal rank fusion, filters, Section text assembly, fact selection | 2, 4, 28–30, 32 |
 | `xbrl.py` | `SecClient(user_agent, transport=None)`, `build_snapshot(conn, client) -> date`, `select_facts(companyfacts, concept, fiscal_year) -> Facts` | the User-Agent, the rate limit, the disk cache, duplicate facts, the fiscal-year rule, concept suggestions | 28–31 |

@@ -24,7 +24,7 @@ def main() -> None:
         raise SystemExit(f"{OUT} already exists and is never regenerated.")
     # 2. For each type, pick its Tuning questions at random; the rest are Held-out.
     random_number_generator = random.Random(SEED)
-    questions = financebench.questions()
+    questions = financebench.get_questions()
     rows = []
     for question_type, tuning_questions in TUNING.items():
         question_ids = sorted(
